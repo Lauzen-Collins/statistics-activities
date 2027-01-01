@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Basic math review</title>
+<meta name="claude:search" content="An interactive basic math review for a psychology statistics course. Students predict how they will do, answer ten questions on order of operations, proportions, negative numbers, algebra, and exponents and roots, find mistakes in worked examples, and then practice any skill with new numbers each time. White page with a marigold header and blue answer blocks. Also a math warm-up, math skills check or practice quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17141f);--ink:light-dark(#201a2b,#f3f0f8);--soft:light-dark(#5a5367,#b9b2c8);--line:light-dark(#8b8499,#7d758f);--sun:#ffc629;--blue:light-dark(#2f3fd6,#9aa6ff);--on:light-dark(#fff,#17141f);--good:light-dark(#e6e9ff,#262b52);--look:light-dark(#fff1c4,#41340f);--panel:light-dark(#f6f4f9,#221e2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,Verdana,sans-serif;overflow-x:clip}
+header,main,footer{padding-inline:max(5vw,16px)}
+header>*,main>*,footer>*{max-width:960px;margin-inline:auto}
+header{background:var(--sun);color:#201a2b;padding-top:clamp(20px,4vw,40px)}
+header p{margin:0;max-width:960px}
+h1{font-size:clamp(34px,6vw,50px);line-height:1.05;margin:4px auto 8px;font-weight:800}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.12;margin:0 0 8px;font-weight:800;text-wrap:balance}
+h2:focus{outline:none}
+h3{font-size:20px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 14px;max-width:66ch}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding-top:22px}
+nav a{color:#201a2b;text-decoration:none;font-weight:600;padding:10px 16px;min-height:44px;border-radius:8px 8px 0 0}
+nav a:hover{background:#ffd966}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+main{padding-block:clamp(26px,4vw,44px) 56px}
+button{font:inherit;font-weight:600;min-height:46px;padding:9px 20px;border-radius:8px;border:2px solid var(--blue);background:var(--blue);color:var(--on);cursor:pointer}
+button.alt{background:transparent;color:var(--blue)}
+button:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:22px 0}
+.cols fieldset,.col{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cols legend{float:left;width:100%}
+.name{order:9;background:var(--sun);color:#201a2b;border-radius:8px;padding:10px;font-weight:600;line-height:1.2;min-height:112px;font-size:16px}
+.name b{display:block;font-size:34px;line-height:1.15;font-weight:800;white-space:nowrap}
+.opt{position:relative;display:block}
+.opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.opt span,.blk{display:grid;place-items:center;min-height:52px;border:2px solid var(--line);border-radius:8px;font-weight:600;font-size:16px;text-align:center}
+.opt.on span,.blk.on{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.blk{border-style:dashed}.blk.on{border-style:solid}
+.opt input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.cap{order:10;font-size:15px;color:var(--soft);line-height:1.35}
+.card{background:var(--panel);border-radius:12px;padding:clamp(18px,3vw,30px)}
+.track{display:flex;gap:5px;margin:0 0 18px;list-style:none;padding:0}
+.track li{flex:1;height:12px;border-radius:3px;border:2px solid var(--line)}
+.track .r{background:var(--blue);border-color:var(--blue)}.track .n{background:var(--sun);border-color:#a87a00}.track .c{border-color:var(--ink);border-width:3px}
+.tag{font-weight:600;color:var(--soft);margin-bottom:6px;font-size:16px}
+.ask{font-size:20px;line-height:1.45;margin-bottom:12px}
+math{font-size:1.12em}
+.big{font-size:clamp(26px,5vw,36px);margin:6px 0 18px;overflow-x:auto;padding-block:4px}
+form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label.f{font-weight:600;display:grid;gap:4px}
+input[type=text],textarea{font:inherit;font-size:20px;min-height:46px;padding:6px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:180px}
+textarea{width:100%;font-size:17px;min-height:88px;display:block}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;width:100%}
+.ch button,.lines button{background:var(--bg);color:var(--ink);border-color:var(--line);font-size:18px}
+.note{border-radius:10px;padding:14px 18px;margin-top:18px;background:var(--look)}
+.note.good{background:var(--good)}
+.note p:last-child{margin:0}
+.steps{margin:8px 0 0;padding-left:24px}.steps li{padding:3px 0}
+.lines{display:grid;gap:8px;max-width:520px;margin:14px 0}
+.lines button{text-align:left;font-weight:400;font-size:19px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.lines button.hit{border-color:var(--blue);background:var(--good)}
+.lines button:disabled{cursor:default;color:var(--ink);filter:none}
+.lines small{font-size:15px;font-weight:600}
+.how{padding-left:26px;margin:0}.how li{padding:5px 0 5px 4px;max-width:70ch}.how li::marker{font-weight:800}.how b{margin-right:8px}
+.score{font-size:clamp(52px,11vw,88px);line-height:1;font-weight:800;margin:0 0 6px}
+.use{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px 28px;margin:14px 0 0;padding:0;list-style:none}
+.use b{display:block}
+section+section,.gap{margin-top:36px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.picks button{background:transparent;color:var(--ink);border-color:var(--line);padding-inline:14px}
+.picks button[aria-pressed=true]{background:var(--sun);color:#201a2b;border-color:#201a2b}
+.rule{padding-left:22px;margin:6px 0 20px}.rule li{padding:3px 0;max-width:66ch}
+footer{background:#201a2b;color:#f3f0f8;padding-block:26px 34px;font-size:16px}
+footer button{background:transparent;color:#ffc629;border-color:#ffc629}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:640px){
+nav{gap:0;justify-content:space-between}nav a{padding:11px 4px;font-size:14px}.blk{order:1}
+.cols{grid-template-columns:minmax(0,1fr);gap:16px}
+.cols fieldset,.col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.col{grid-template-columns:repeat(2,minmax(0,1fr))}
+.name{order:0;grid-column:1/-1;min-height:0;display:flex;align-items:center;gap:12px;padding:6px 12px}
+.name b{font-size:26px;min-width:52px}
+.cap{grid-column:1/-1}.opt.a{order:3}.opt.b{order:2}.opt.c{order:1}
+.opt span,.blk{min-height:46px}}
+</style></head><body>
+<header>
+<p>PSY 240 Statistics I, Module 1</p>
+<h1>Basic math review</h1>
+<p>Ten questions to wake up the math this course uses, plus practice wherever you want it. Your score does not count toward your grade.</p>
+<nav aria-label="Steps" id="nav"></nav>
+</header>
+<main id="main"></main>
+<footer><p>Your answers stay in this browser. Your instructor sees only what you choose to copy and turn in.</p><div class="row" id="resetbox"><button id="reset" type="button">Start over</button></div></footer>
+<script>
+{
+/* ---------- small helpers ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[R(0,a.length-1)];
+const rd=x=>Math.round(x*1e6)/1e6, f=x=>String(rd(x)).replace('-','−');
+const sg=x=>x<0?`(${f(x)})`:f(x);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* m('20 − 2 × 3^2') turns plain text into MathML. Also: sqrt(…) and frac{…}{…} */
+function m(s){
+  const t=s.match(/sqrt|frac|\d*\.?\d+|[A-Za-z]+|[^\s\dA-Za-z]/g); let i=0;
+  const seq=end=>{let o='',prev='op';
+    while(i<t.length&&t[i]!==end){
+      let k=t[i++],h,op=false;
+      if(k==='('){h=`<mrow><mo>(</mo>${seq(')')}<mo>)</mo></mrow>`;i++}
+      else if(k==='sqrt'){i++;h=`<msqrt>${seq(')')}</msqrt>`;i++}
+      else if(k==='frac'){i++;const a=seq('}');i+=2;const b=seq('}');i++;h=`<mfrac><mrow>${a}</mrow><mrow>${b}</mrow></mfrac>`}
+      else if(/[\d.]/.test(k))h=`<mn>${k}</mn>`;
+      else if(/[A-Za-z]/.test(k))h=`<mi>${k}</mi>`;
+      else{op=true;const e=k==='<'?'&lt;':k==='>'?'&gt;':k;h=`<mo${prev==='op'&&k==='−'?' form="prefix"':''}>${e}</mo>`}
+      if(t[i]==='^'){i++;h=`<msup>${h}<mn>${t[i++]}</mn></msup>`}
+      o+=h;prev=op&&k!=='%'?'op':'x'}
+    return o};
+  return `<math><mrow>${seq()}</mrow></math>`}
+
+/* ---------- skills ---------- */
+const K=[
+{id:'order',g:'( )',n:'Symbols and order',rule:['Work in this order: parentheses, then exponents, then multiply and divide from left to right, then add and subtract.',`An exponent belongs only to what it touches. In ${m('2 × 3^2')}, only the 3 is squared.`,`${m('<')} means less than and ${m('>')} means greater than. The wide side faces the larger number.`,`A number beside parentheses means multiply: ${m('4(3) = 12')}.`],use:'Every formula is a list of steps. In Module 4 the standard deviation formula asks you to subtract, square, add, divide and take a root, in that order.'},
+{id:'prop',g:'%',n:'Proportions',rule:['A proportion is part divided by whole. 6 out of 24 is 6 ÷ 24 = 0.25.','To turn a decimal into a percentage, move the decimal point two places right. To go back, move it two places left.','To find a percentage of a number, change it to a decimal and multiply.','To add fractions, first give them the same bottom number.'],use:'Frequency tables in Module 3 report percentages. In Module 7 you will compare p values, which are proportions, with .05.'},
+{id:'neg',g:'−5',n:'Negative numbers',rule:['Subtracting a negative is the same as adding: 6 − (−2) = 6 + 2.','When you multiply or divide, two matching signs give a positive and two different signs give a negative.','To add a mix, total the positives, total the negatives, and find the difference. Keep the sign of the larger total.'],use:'Any score below the average has a negative deviation (Module 4) and a negative z score (Module 5).'},
+{id:'alg',g:'X = ?',n:'Basic algebra',rule:['The goal is to get X alone on one side.','Undo each operation with its opposite, and do the same thing to both sides.',`Undo adding and subtracting first when X is multiplied: in ${m('2X + 3 = 11')}, subtract 3, then divide by 2.`,'Put your answer back into the equation to check it.'],use:'In Module 5 you will turn a z score back into a test score by solving for X.'},
+{id:'root',g:'√9',n:'Exponents and roots',rule:['Squaring means multiplying a number by itself, so the square of a negative number is positive.','Finish what is inside the parentheses or under the root sign first.',`You cannot split a root over addition. ${m('sqrt(9 + 16)')} is 5, not 3 + 4.`,'Any number (except 0) to the power of 0 is 1, and any number to the power of 1 is itself.'],use:'The standard deviation (Module 4) ends with a square root, and the standard error (Module 6) divides by one.'}];
+
+/* ---------- question makers: each returns plain data ----------
+   ask, eq, ans, hint, steps[], slips[[wrong answer, message]], choices[] (ans is then an index), dec (wants a decimal) */
+const Q={
+order:[
+()=>{const a=R(3,9),b=R(2,6),c=R(2,5);return{ask:'Work this out.',eq:`${a} + ${b} × ${c}`,ans:a+b*c,hint:'Multiplying comes before adding.',steps:[`Multiply first: ${b} × ${c} = ${b*c}`,`Then add: ${a} + ${b*c} = ${a+b*c}`],slips:[[(a+b)*c,'You added first. Multiplying comes before adding unless parentheses say otherwise.']]}},
+()=>{const a=R(2,5),b=R(3,6);return{ask:'Work this out. Look at what the exponent is touching.',eq:`${a} × ${b}^2`,ans:a*b*b,hint:`Only the ${b} is squared.`,steps:[`Square the ${b}: ${b} × ${b} = ${b*b}`,`Then multiply: ${a} × ${b*b} = ${a*b*b}`],slips:[[(a*b)**2,`You multiplied first and then squared. The exponent belongs only to the ${b}.`],[a*b*2,`Squaring means ${b} × ${b}, not ${b} × 2.`]]}},
+()=>{const c=pick([2,3,4]),b=pick([2,3,4]),a=b*R(3,6);return{ask:'Work this out.',eq:`${a} ÷ ${b} × ${c}`,ans:a/b*c,hint:'Divide and multiply have equal rank, so go from left to right.',steps:[`Leftmost first: ${a} ÷ ${b} = ${a/b}`,`Then multiply: ${a/b} × ${c} = ${a/b*c}`],slips:[[a/(b*c),'You multiplied first. When dividing and multiplying sit side by side, go from left to right.']]}},
+()=>{const a=R(1,4),b=R(2,4),c=R(2,4),d=R(2,3),s=a+b;return{ask:'Work this out.',eq:`(${a} + ${b})^2 − ${c} × ${d}`,ans:s*s-c*d,hint:'Parentheses, then the exponent, then multiply, then subtract.',steps:[`Parentheses: ${a} + ${b} = ${s}`,`Exponent: ${s} × ${s} = ${s*s}`,`Multiply: ${c} × ${d} = ${c*d}`,`Subtract: ${s*s} − ${c*d} = ${f(s*s-c*d)}`],slips:[[a*a+b*b-c*d,`You squared ${a} and ${b} separately. Add inside the parentheses first, then square.`],[(s*s-c)*d,'You subtracted before multiplying. Multiplying comes first.']]}},
+()=>{const g=pick([.03,.01,.04,.02]),b=[.5,.06,.3].sort(()=>Math.random()-.5).slice(0,2),c=[g,...b].sort(()=>Math.random()-.5);return{ask:'Researchers often check whether a result fits this rule. Which value of <i>p</i> makes it true?',eq:'p < .05',choices:c.map(x=>String(x).slice(1)),ans:c.indexOf(g),hint:'Read it as “p is less than .05.” Give every number two decimal places before you compare.',steps:['The sign &lt; means “less than.”',`With two decimal places, the choices are ${c.map(x=>x.toFixed(2).slice(1)).join(', ')}.`,`Only ${g.toFixed(2).slice(1)} is smaller than .05.`],slips:[]}}],
+prop:[
+()=>{const n=pick([20,25,40,50]),k=n===40?pick([6,10,14,18,22]):R(3,n-4);return{ask:`In a class of ${n} students, ${k} say they feel nervous about statistics. What proportion is that? Write it as a decimal.`,ans:k/n,dec:1,hint:'Divide the part by the whole.',steps:[`Part over whole: ${m(`frac{${k}}{${n}}`)}`,`Divide: ${k} ÷ ${n} = ${f(k/n)}`],slips:[[k/n*100,'That is the percentage. The question asks for a decimal, so move the decimal point two places left.'],[rd(n/k),'You divided the whole by the part. The part goes on top.']]}},
+()=>{const p=pick([20,25,30,40,60,75]),n=pick([40,60,80,120,200]);return{ask:`A survey went to ${n} people, and ${p}% of them answered. How many people answered?`,ans:p*n/100,hint:'Change the percentage to a decimal, then multiply.',steps:[`${p}% as a decimal is ${f(p/100)}`,`${f(p/100)} × ${n} = ${f(p*n/100)}`],slips:[[p*n,`Change ${p}% to ${f(p/100)} before you multiply.`],[n-p*n/100,'That is how many did not answer.'],[p*n/1000,'Close. Check where the decimal point goes.']]}},
+()=>{const d=pick([.05,.01,.025,.08,.125]);return{ask:`Write ${f(d)} as a percentage.`,ans:d*100,hint:'Move the decimal point two places to the right.',steps:[`${f(d)} × 100 = ${f(d*100)}`,`So ${f(d)} is ${f(d*100)}%`],slips:[[d*1000,'You moved the decimal point three places. It should move two.'],[d*10,'You moved the decimal point one place. It should move two.'],[d,`${f(d)} is still the decimal. Multiply it by 100 to get the percentage.`]]}},
+()=>{const[a,b,c,d]=pick([[1,2,1,4],[1,4,2,5],[1,2,1,5],[1,5,3,10],[1,4,3,8],[1,2,3,8]]),l=b*d/(d%b===0?b:1),x=a*l/b,y=c*l/d;return{ask:'Add these. You can answer with a fraction such as 3/4 or with a decimal.',eq:`frac{${a}}{${b}} + frac{${c}}{${d}}`,ans:a/b+c/d,hint:`Rewrite both fractions so the bottom number is ${l}.`,steps:[`Give both a bottom number of ${l}: ${m(`frac{${x}}{${l}} + frac{${y}}{${l}}`)}`,`Add the tops: ${m(`frac{${x+y}}{${l}}`)}, which is ${f((x+y)/l)}`],slips:[[(a+c)/(b+d),'You added the tops and the bottoms. The bottoms have to match first, and then only the tops are added.']]}},
+()=>{const a=pick([.2,.3,.4,.5]),b=pick([.1,.2,.3,.05]);return{ask:'Multiply these decimals.',eq:`${f(a)} × ${f(b)}`,ans:a*b,hint:'Multiply without the decimal points, then count the decimal places in both numbers.',steps:[`Ignore the points: ${f(a*10)} × ${f(b<.1?b*100:b*10)} = ${f(a*10*(b<.1?b*100:b*10))}`,`Count decimal places in both numbers: 1 + ${b<.1?2:1} = ${b<.1?3:2}`,`Put them back: ${f(a*b)}`],slips:[[a*b*10,'Check the decimal places. Multiplying two numbers below 1 gives something smaller than either one.'],[a*b*100,'Check the decimal places. Multiplying two numbers below 1 gives something smaller than either one.'],[a+b,'That is the sum. This one asks you to multiply.']]}},
+()=>{const[a,b,c,d]=pick([[1,2,1,4],[3,4,1,2],[2,5,1,5],[3,8,1,4]]);return{ask:'Divide these fractions. You can answer with a fraction or a decimal.',eq:`frac{${a}}{${b}} ÷ frac{${c}}{${d}}`,ans:a*d/(b*c),hint:'Flip the second fraction and multiply.',steps:[`Flip the second one: ${m(`frac{${a}}{${b}} × frac{${d}}{${c}}`)}`,`Multiply across: ${m(`frac{${a*d}}{${b*c}}`)} = ${f(a*d/(b*c))}`],slips:[[a*c/(b*d),'You multiplied without flipping the second fraction.'],[b*c/(a*d),'You flipped the first fraction. Flip the second one.']]}}],
+neg:[
+()=>{const b=R(14,26),d=R(3,9),a=b-d;return{ask:`A client scored ${b} on a depression scale before therapy and ${a} after it. What is the change score?`,eq:'after − before',ans:-d,hint:'Start with the “after” score. A drop gives a negative number.',steps:[`Put the numbers in order: ${a} − ${b}`,`${a} − ${b} = −${d}. The minus sign tells you the score went down.`],slips:[[d,'The size is right. After minus before gives a negative number when the score goes down.']]}},
+()=>{const a=R(2,9),b=R(3,9);return{ask:'Work this out.',eq:`${a} − (−${b})`,ans:a+b,hint:'Subtracting a negative is the same as adding.',steps:[`Turn it into adding: ${a} + ${b}`,`${a} + ${b} = ${a+b}`],slips:[[a-b,`Two minus signs side by side become a plus: ${a} + ${b}.`],[-(a+b),'The size is right, but the two minus signs become a plus.']]}},
+()=>{const a=R(3,9),b=R(2,8),s=pick([1,-1]);return{ask:'Work this out. Parentheses side by side mean multiply.',eq:`(−${a})(${s<0?'−':''}${b})`,ans:-a*s*b,hint:'Matching signs give a positive. Different signs give a negative.',steps:[`Multiply the sizes: ${a} × ${b} = ${a*b}`,s<0?`Both are negative, so the answer is positive: ${a*b}`:`One is negative and one is positive, so the answer is negative: −${a*b}`],slips:[[a*s*b,s<0?'The size is right. Two negatives multiplied together give a positive.':'The size is right. One negative and one positive give a negative.'],[-a+s*b,'You added. Parentheses side by side mean multiply.']]}},
+()=>{const a=R(2,7),b=R(4,9),c=R(2,7),t=-a+b-c;return{ask:'These numbers show how far three people scored from the average. Add them up.',eq:`−${a} + ${b} + (−${c})`,ans:t,hint:'Total the negatives first, then combine with the positive.',steps:[`Negatives together: −${a} and −${c} make −${a+c}`,`Combine: ${b} − ${a+c} = ${f(t)}`],slips:[[a+b+c,'You treated every number as positive. Two of them are negative.'],[-a+b+c,`Adding −${c} makes the total smaller.`]].concat(t?[[-t,'The size is right. Check the sign.']]:[])}},
+()=>{const b=R(2,6),q=R(2,7);return{ask:'Work this out.',eq:`frac{−${b*q}}{${b}}`,ans:-q,hint:'The signs are different, so the answer is negative.',steps:[`Divide the sizes: ${b*q} ÷ ${b} = ${q}`,`Different signs give a negative: −${q}`],slips:[[q,'The size is right. A negative divided by a positive is negative.']]}}],
+alg:[
+()=>{const x=R(3,15),a=R(4,12);return{ask:'Solve for X.',eq:`X + ${a} = ${x+a}`,ans:x,hint:`Undo “+ ${a}” by subtracting ${a} from both sides.`,steps:[`Subtract ${a} from both sides: X = ${x+a} − ${a}`,`X = ${x}`,`Check: ${x} + ${a} = ${x+a}`],slips:[[x+2*a,`You added ${a}. To undo adding, subtract.`]]}},
+()=>{const x=R(3,9),a=R(2,6),b=R(2,9),c=a*x+b;return{ask:'Solve for X.',eq:`${a}X + ${b} = ${c}`,ans:x,hint:`Subtract ${b} first, then divide by ${a}.`,steps:[`Subtract ${b} from both sides: ${a}X = ${c-b}`,`Divide both sides by ${a}: X = ${x}`,`Check: ${a} × ${x} + ${b} = ${c}`],slips:[[c-b,`One step left. That is ${a}X, so divide by ${a}.`],[(c+b)/a,`You added ${b}. To undo adding, subtract.`]]}},
+()=>{const q=R(3,9),a=R(2,8);return{ask:'Solve for X.',eq:`frac{X}{${a}} = ${q}`,ans:a*q,hint:`Undo “divided by ${a}” by multiplying both sides by ${a}.`,steps:[`Multiply both sides by ${a}: X = ${q} × ${a}`,`X = ${a*q}`,`Check: ${a*q} ÷ ${a} = ${q}`],slips:[[q/a,`You divided. To undo dividing, multiply by ${a}.`]]}},
+()=>{const b=R(2,5),c=R(3,7),a=R(2,5),x=b*c-a;return{ask:'Solve for X.',eq:`frac{X + ${a}}{${b}} = ${c}`,ans:x,hint:`Multiply both sides by ${b} first. That frees the top of the fraction.`,steps:[`Multiply both sides by ${b}: X + ${a} = ${b*c}`,`Subtract ${a} from both sides: X = ${x}`,`Check: (${x} + ${a}) ÷ ${b} = ${c}`],slips:[[b*c,`One step left. That is X + ${a}, so subtract ${a}.`],[b*c+a,`You added ${a}. To undo adding, subtract.`],[b*(c-a),`You subtracted ${a} first. Multiply by ${b} first, because everything on top is being divided.`]]}},
+()=>{const z=pick([-2,-1,1,2,3]);return{ask:'Someone’s IQ score is X. Solve for X.',eq:`frac{X − 100}{15} = ${f(z)}`,ans:100+15*z,hint:'Multiply both sides by 15, then add 100.',steps:[`Multiply both sides by 15: X − 100 = ${f(15*z)}`,`Add 100 to both sides: X = ${100+15*z}`],slips:[[15*z,'One step left. That is X − 100, so add 100.'],[15*z-100,'You subtracted 100. To undo subtracting, add.'],[100-15*z,'Check the sign when you multiply by 15.']]}}],
+root:[
+()=>{const a=R(3,9);return{ask:'Work this out.',eq:`(−${a})^2`,ans:a*a,hint:'Squaring means multiplying the number by itself.',steps:[`Write it out: (−${a}) × (−${a})`,`Two negatives give a positive: ${a*a}`],slips:[[-a*a,'The size is right. A negative times a negative is positive.'],[-2*a,`Squaring means (−${a}) × (−${a}), not times 2.`],[2*a,`Squaring means (−${a}) × (−${a}), not times 2.`]]}},
+()=>{const[a,b]=pick([[9,16],[36,64],[25,144],[16,9],[64,36]]),r=Math.sqrt(a+b);return{ask:'Work this out.',eq:`sqrt(${a} + ${b})`,ans:r,hint:'Finish the adding under the root sign first.',steps:[`Add under the root: ${a} + ${b} = ${a+b}`,`${r} × ${r} = ${a+b}, so the root is ${r}`],slips:[[Math.sqrt(a)+Math.sqrt(b),'You took each root separately. Add under the root sign first.'],[a+b,`One step left. Take the square root of ${a+b}.`]]}},
+()=>{const r=pick([3,4,5,6]),q=R(2,5);return{ask:'Work this out. You will see this shape again when we get to samples.',eq:`frac{${r*q}}{sqrt(${r*r})}`,ans:q,hint:`Find the square root of ${r*r}, then divide.`,steps:[`The square root of ${r*r} is ${r}`,`${r*q} ÷ ${r} = ${q}`],slips:[[rd(r*q/(r*r)),`You divided by ${r*r}. Take its square root first.`]]}},
+()=>{const a=R(2,5),b=R(1,4),c=R(1,3);return{ask:'Square each number, then add.',eq:`${a}^2 + (−${b})^2 + (−${c})^2`,ans:a*a+b*b+c*c,hint:'Squares are never negative, so nothing gets subtracted.',steps:[`Square each one: ${a*a}, ${b*b}, ${c*c}`,`Add: ${a*a} + ${b*b} + ${c*c} = ${a*a+b*b+c*c}`],slips:[[a*a-b*b-c*c,'The square of a negative number is positive.'],[(a-b-c)**2,'You added first. Square each number, then add.'],[(a+b+c)**2,'You added first. Square each number, then add.']]}},
+()=>{const a=pick([2,3,4,5]);return{ask:'Work this out.',eq:`${a}^3`,ans:a**3,hint:`Multiply three ${a}s together.`,steps:[`Write it out: ${a} × ${a} × ${a}`,`${a*a} × ${a} = ${a**3}`],slips:[[3*a,`The exponent counts how many ${a}s to multiply. It is not times 3.`],[a*a,`That is ${a} squared. Multiply by ${a} once more.`]]}},
+()=>{const b=pick([2,4,5]),a=1;return{ask:'Work this out. You can answer with a fraction or a decimal.',eq:`(frac{${a}}{${b}})^2`,ans:1/(b*b),hint:'Multiply the fraction by itself, top times top and bottom times bottom.',steps:[`Write it out: ${m(`frac{1}{${b}} × frac{1}{${b}}`)}`,`Multiply across: ${m(`frac{1}{${b*b}}`)}, which is ${f(1/(b*b))}`],slips:[[1/b,'Multiply the fraction by itself.'],[2/b,'Squaring is not times 2. Multiply the fraction by itself.'],[1/(2*b),`The bottom should be ${b} × ${b}.`]]}},
+()=>{const a=R(3,12);return{ask:'Work this out.',eq:`${a}^0`,ans:1,hint:'There is a special rule for the power of 0.',steps:['Any number except 0, raised to the power of 0, equals 1.',`So the answer is 1.`],slips:[[0,'This one surprises many people. A power of 0 gives 1, not 0.'],[a,`${a} to the power of 1 is ${a}. The power of 0 gives 1.`]]}}]};
+/* The ten questions: one starter and one tricky type for each skill */
+const PLAN={order:[[1,2],[3,4]],prop:[[0,2],[1,3]],neg:[[0,1],[2,3]],alg:[[0,2],[1,3]],root:[[0,4],[1,2]]};
+const make=(k,i)=>({k,i,...Q[k][i]()});
+
+/* ---------- find the slip ---------- */
+const SLIP=[
+{l:['20 − 2 × 3^2','= 20 − 6^2','= 20 − 36','= −16'],bad:1,why:'The student multiplied 2 × 3 before squaring. The exponent touches only the 3.',fix:['20 − 2 × 3^2','= 20 − 2 × 9','= 20 − 18','= 2']},
+{l:['(2 + 3)^2 + sqrt(9 + 16)','= 5^2 + sqrt(9 + 16)','= 25 + sqrt(9) + sqrt(16)','= 25 + 3 + 4','= 32'],bad:2,why:'The student split the root into two roots. Finish the adding under the root sign first.',fix:['(2 + 3)^2 + sqrt(9 + 16)','= 5^2 + sqrt(25)','= 25 + 5','= 30']},
+{l:['frac{X − 100}{15} = −2','X − 100 = −2 × 15','X − 100 = −30','X = −30 − 100','X = −130'],bad:3,why:'The student subtracted 100 from the right side. To undo “− 100,” add 100 to both sides. An IQ of −130 is also a good sign that something went wrong.',fix:['X − 100 = −30','X = −30 + 100','X = 70']}];
+
+/* ---------- state ---------- */
+const KEY='psy240-math-review-1';
+const fresh=()=>({v:1,pred:{},qs:null,at:0,res:[],tries:0,fb:null,slip:SLIP.map(()=>({found:false,miss:null})),si:0,tip:'',pk:'order',pr:{},draft:''});
+let S=fresh(),view='predict';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const newSet=()=>K.flatMap(k=>PLAN[k.id].map(p=>make(k.id,pick(p))));
+const kk=id=>K.find(k=>k.id===id);
+const got=id=>S.res.filter((r,i)=>r&&S.qs[i].k===id).length;
+const predN=()=>K.reduce((a,k)=>a+(S.pred[k.id]??0),0);
+const allPred=()=>K.every(k=>S.pred[k.id]!==undefined);
+const doneQ=()=>!!S.qs&&S.res.length===10;
+
+/* ---------- answers ---------- */
+function read(s){
+  s=s.trim().replace(/[−–—]/g,'-').replace(/[\s,%$]/g,'').replace(/^x=/i,'').replace(/^\+/,'');
+  const fr=s.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);
+  if(fr&&+fr[2])return{v:fr[1]/fr[2],frac:true};
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(s)?{v:+s}:null}
+const same=(a,b)=>Math.abs(a-b)<1e-4;
+/* returns {ok} | {nudge} | {miss} */
+function judge(q,raw){
+  if(q.choices)return raw===q.ans?{ok:1}:{miss:q.hint};
+  const r=read(raw);
+  if(!r)return{nudge:'Type a number, such as 12, −3, 0.4 or 3/4.'};
+  if(same(r.v,q.ans))return q.dec&&r.frac?{nudge:'That fraction is right. Now divide the top by the bottom to write it as a decimal.'}:{ok:1};
+  const s=q.slips.find(x=>same(x[0],r.v)&&!same(x[0],q.ans));
+  return{miss:s?s[1]:q.hint}}
+
+/* ---------- pieces ---------- */
+const stepsHTML=q=>`<ol class="steps">${q.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+function qHTML(q,fb,ended){
+  return `<p class="ask">${q.ask}</p>${q.eq?`<div class="big">${m(q.eq)}</div>`:''}`+
+  (ended?'':q.choices?`<div class="ch" role="group" aria-label="Choose one">${q.choices.map((c,i)=>`<button type="button" data-c="${i}">${c}</button>`).join('')}</div>`:
+  `<form id="ansform" autocomplete="off"><label class="f" for="ans">Your answer<input type="text" id="ans" value="${esc(S.draft)}" spellcheck="false"></label><button>Check</button></form>`)+
+  `<div aria-live="polite" id="fb">${fb?fbHTML(q,fb):''}</div>`}
+function fbHTML(q,fb){
+  if(fb.t==='nudge')return`<div class="note"><p>${fb.msg}</p></div>`;
+  if(fb.t==='miss')return`<div class="note"><h3>Not yet</h3><p>${fb.msg}</p></div>`;
+  if(fb.t==='hint')return`<div class="note"><h3>Hint</h3><p>${q.hint}</p></div>`;
+  const a=q.choices?q.choices[q.ans]:f(q.ans);
+  return`<div class="note good"><h3>${fb.t==='ok'?(fb.first?'Yes, on the first try':'Yes, you got there'):`The answer is ${a}`}</h3>${fb.t==='ok'&&fb.first?`<p>${a} is right.</p><details><summary>See the steps</summary>${stepsHTML(q)}</details>`:stepsHTML(q)}</div>`}
+function hook(q,on){
+  const fm=$('ansform');
+  if(fm){fm.onsubmit=e=>{e.preventDefault();on($('ans').value)};$('ans').oninput=e=>{S.draft=e.target.value;save()}}
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>on(+b.dataset.c))}
+const nameTag=k=>`<b aria-hidden="true">${k.g}</b>${k.n}`;
+
+/* ---------- views ---------- */
+const V={
+predict(){
+  const lock=!!S.qs&&S.res.length>0;
+  $('main').innerHTML=`<section><h2 tabindex="-1">How this review works</h2><p>There are five steps, and they take about 15 minutes. The tabs above match the steps, and you can come back to any of them.</p>
+  <ol class="how">${NAV.map(([h,t,d])=>`<li><b>${t}</b>${d}</li>`).join('')}</ol></section>
+  <section><h2>Step 1: Predict how you will do</h2><p>You will get two questions on each skill. For each one, choose how many of the two you think you will get right on the first try: both, one or neither. There is no wrong prediction.</p>
+  <div class="cols">${K.map(k=>`<fieldset ${lock?'disabled':''}><legend class="name">${nameTag(k)}</legend>${[[2,'Both','a'],[1,'One','b'],[0,'Neither','c']].map(([v,t,c])=>`<label class="opt ${c} ${S.pred[k.id]===v?'on':''}"><input type="radio" id="p-${k.id}-${v}" name="p-${k.id}" value="${v}" ${S.pred[k.id]===v?'checked':''}><span>${t}</span></label>`).join('')}</fieldset>`).join('')}</div>
+  <p id="ptotal" aria-live="polite"></p>
+  <div class="row"><button type="button" id="go">${doneQ()?'See your results':lock?'Continue the questions':'Start the ten questions'}</button><button type="button" class="alt" id="skip">Go straight to practice</button></div></section>`;
+  const tot=()=>{$('ptotal').textContent=lock?`You predicted ${predN()} of 10. Predictions are locked once you start.`:allPred()?`Your prediction: ${predN()} of 10.`:'Choose one box for each skill.'};tot();
+  document.querySelectorAll('.opt input').forEach(r=>r.onchange=()=>{const id=r.name.slice(2);S.pred[id]=+r.value;save();
+    document.querySelectorAll(`[name="${r.name}"]`).forEach(o=>o.parentNode.classList.toggle('on',S.pred[id]===+o.value));tot()});
+  $('go').onclick=()=>{if(!allPred()){$('ptotal').textContent='Choose one box for each skill first. A guess is fine.';return}go(doneQ()?'connect':'try')};
+  $('skip').onclick=()=>go('practice')},
+
+try(){
+  if(!S.qs){S.qs=newSet();save()}
+  if(S.at>=10){$('main').innerHTML=`<section><h2 tabindex="-1">You finished all ten</h2>${track()}<p>You got ${S.res.filter(Boolean).length} of 10 on the first try. Next, look at how three other people got tripped up.</p><div class="row"><button type="button" id="nx">Find the slip</button></div></section>`;$('nx').onclick=()=>go('explain');return}
+  const q=S.qs[S.at],ended=S.fb&&(S.fb.t==='ok'||S.fb.t==='show');
+  $('main').innerHTML=`<section><p class="tag">Step 2: Try it</p><h2 tabindex="-1">Question ${S.at+1} of 10</h2>${track()}<div class="card"><p class="tag">${kk(q.k).n}</p>${qHTML(q,S.fb,ended)}
+  <div class="row">${ended?`<button type="button" id="nx">${S.at===9?'Finish':'Next question'}</button>`:`<button type="button" class="alt" id="hint">Hint</button><button type="button" class="alt" id="show">Show me how</button>`}</div></div>
+  <p class="gap">Grab some paper if that helps. Hints and second tries are free. Only the first try is compared with your prediction.</p></section>`;
+  hook(q,raw=>{const j=judge(q,raw);
+    if(j.nudge)S.fb={t:'nudge',msg:j.nudge};
+    else if(j.ok){S.fb={t:'ok',first:!S.tries};S.res[S.at]=!S.tries;S.draft=''}
+    else{S.tries++;S.res[S.at]=false;S.fb=S.tries>=3?{t:'show'}:{t:'miss',msg:j.miss};if(q.choices&&S.tries>=2)S.fb={t:'show'}}
+    save();again()});
+  if(ended)$('nx').onclick=()=>{S.at++;S.tries=0;S.fb=null;S.draft='';save();show(true)};
+  else{$('hint').onclick=()=>{S.fb={t:'hint'};save();again()};$('show').onclick=()=>{S.res[S.at]=false;S.fb={t:'show'};S.draft='';save();again()}}},
+
+explain(){
+  const s=SLIP[S.si],st=S.slip[S.si],all=S.slip.every(x=>x.found);
+  $('main').innerHTML=`<section><p class="tag">Step 3: Explain</p><h2 tabindex="-1">Find the slip</h2><p>Three made-up students each made one mistake. Read each solution from the top and choose the first line that is wrong. Then you will see why it is wrong and how to fix it. Spotting a slip in someone else’s work is good practice for catching your own.</p>
+  <div class="card"><p class="tag">Student ${S.si+1} of 3</p><div class="lines">${s.l.map((x,i)=>i?`<button type="button" data-l="${i}" class="${st.found&&i===s.bad?'hit':''}" ${st.found?'disabled':''}><span>${m(x)}</span>${st.found&&i===s.bad?'<small>The slip is here</small>':''}</button>`:`<div class="big">${m(x)}</div>`).join('')}</div>
+  <div aria-live="polite">${st.found?`<div class="note good"><h3>You found it</h3><p>${s.why}</p><p>Here is how it should go:</p>${s.fix.map(x=>`<div>${m(x)}</div>`).join('')}</div>`:st.miss?`<div class="note"><p>${st.miss<s.bad?'That line is fine. Everything up to there is correct, so look further down.':'That line follows from the one above it. The slip happened earlier.'}</p></div>`:''}</div>
+  ${st.found&&S.si<2?'<div class="row"><button type="button" id="nx">Next student</button></div>':''}</div>
+  ${S.si===2&&all?`<div class="gap"><h3><label for="tip">Which slip are you most likely to make, and how will you catch it?</label></h3><p>One or two sentences to yourself. This goes into your summary on the next page.</p><textarea id="tip">${esc(S.tip)}</textarea><div class="row"><button type="button" id="fin">See how it went</button></div></div>`:''}</section>`;
+  document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(i===s.bad)st.found=true;else st.miss=i;save();again()});
+  if(st.found&&S.si<2)$('nx').onclick=()=>{S.si++;save();show(true)};
+  if($('tip')){$('tip').oninput=e=>{S.tip=e.target.value;save()};$('fin').onclick=()=>go('connect')}},
+
+connect(){
+  if(!doneQ()||S.at<10){$('main').innerHTML=`<section><h2 tabindex="-1">Your results will be here</h2><p>Answer the ten questions first, and this page will compare them with your prediction. You have finished ${S.at} so far.</p><div class="row"><button type="button" id="nx">Go to the questions</button></div></section>`;$('nx').onclick=()=>go(allPred()?'try':'predict');return}
+  const g=S.res.filter(Boolean).length,p=predN(),has=allPred(),weak=K.filter(k=>got(k.id)<2);
+  const msg=!has?'':g>p?`You predicted ${p}, so you knew more than you expected. Remember that when a formula looks scary.`:g===p?`You predicted ${p}, so you have an accurate sense of what you know.`:`You predicted ${p}. Many people have not used these skills in years, and they come back quickly with practice.`;
+  $('main').innerHTML=`<section><p class="tag">Step 4: Connect</p><h2 tabindex="-1">How it went</h2><p class="score">${g} of 10</p><p>right on the first try. ${msg}</p>
+  <div class="cols">${K.map(k=>{const n=got(k.id),q=S.pred[k.id];return`<div class="col"><div class="blk ${n>1?'on':''}">${n>1?'Right':''}</div><div class="blk ${n>0?'on':''}">${n>0?'Right':''}</div><div class="name">${nameTag(k)}</div><div class="cap">${has?`Predicted ${q}, got ${n}`:`Got ${n} of 2`}</div></div>`}).join('')}</div></section>
+  <section><h2>What to do next</h2><p>${weak.length?`Practice ${list(weak.map(k=>`<b>${k.n.toLowerCase()}</b>`))}, then take the Basic Math quiz in D2L. Aim for 80% or higher.`:'You are ready for the Basic Math quiz in D2L. Aim for 80% or higher.'} If you want help, post a question or contact your instructor. Asking early is a good sign.</p>
+  <div class="row"><button type="button" id="prac">${weak.length?`Practice ${weak[0].n.toLowerCase()}`:'Practice more anyway'}</button><button type="button" class="alt" id="ten">Try ten new questions</button><button type="button" class="alt" id="copy">Copy my summary</button></div><p class="gap">The summary lists your score, your prediction and what you finished. Paste it wherever your instructor asks for it, or keep it in your notes.</p><div aria-live="polite" id="cp"></div></section>
+  <section><h2>Where you will use this</h2><ul class="use">${K.map(k=>`<li><b>${k.n}</b>${k.use}</li>`).join('')}</ul></section>`;
+  $('prac').onclick=()=>{S.pk=(weak[0]||K[0]).id;save();go('practice')};
+  $('ten').onclick=()=>{S.qs=null;S.at=0;S.res=[];S.tries=0;S.fb=null;S.pred={};S.draft='';save();go('predict')};
+  $('copy').onclick=async()=>{const ok=S.slip.filter(x=>x.found).length,rdy=K.filter(k=>S.pr[k.id]?.ready).map(k=>k.n.toLowerCase()),t=['Basic math review summary',`Copied on ${new Date().toLocaleDateString('en-US',{dateStyle:'long'})}`,'Ten questions: all answered',`First-try score: ${g} of 10${has?` (I predicted ${p})`:''}`,...K.map(k=>`${k.n}: ${got(k.id)} of 2`),`Find the slip: ${ok} of 3 found`,`Practiced to three in a row: ${rdy.length?list(rdy):'none yet'}`,S.tip.trim()?`My note to myself: ${S.tip.trim()}`:''].filter(Boolean).join('\n');
+    try{await navigator.clipboard.writeText(t);$('cp').innerHTML='<div class="note good"><p>Copied. You can paste it into your notes.</p></div>'}
+    catch{$('cp').innerHTML='<div class="note"><p><label for="sum">Copying is blocked here. Select this text and copy it yourself.</label></p><textarea id="sum" readonly></textarea></div>';$('sum').value=t;$('sum').select()}}},
+
+practice(){
+  const k=kk(S.pk);S.pr[k.id]??={row:0,q:null,tries:0,fb:null,ready:false};const P=S.pr[k.id];
+  if(!P.q){let i;do i=R(0,Q[k.id].length-1);while(i===P.last);P.q=make(k.id,i);P.last=i;save()}
+  const q=P.q,ended=P.fb&&(P.fb.t==='ok'||P.fb.t==='show');
+  $('main').innerHTML=`<section><p class="tag">Step 5: Practice</p><h2 tabindex="-1">Practice a skill</h2><p>Choose a skill, read the reminders, then try the question. The numbers change every time, so you can keep going as long as you like. Three right in a row means you have it.</p>
+  <div class="picks" role="group" aria-label="Skill">${K.map(x=>`<button type="button" data-k="${x.id}" aria-pressed="${x===k}">${x.n}${S.pr[x.id]?.ready?', got it':''}</button>`).join('')}</div>
+  <h3>Quick reminders</h3><ul class="rule">${k.rule.map(r=>`<li>${r}</li>`).join('')}</ul>
+  <div class="card"><p class="tag">${P.ready?`You have this one. ${P.row} in a row.`:`${P.row} of 3 in a row`}</p>${qHTML(q,P.fb,ended)}
+  <div class="row">${ended?'<button type="button" id="nx">New question</button>':'<button type="button" class="alt" id="hint">Hint</button><button type="button" class="alt" id="show">Show me how</button>'}</div></div></section>`;
+  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.pk=b.dataset.k;S.draft='';save();again();document.querySelector(`[data-k="${S.pk}"]`).focus()});
+  hook(q,raw=>{const j=judge(q,raw);
+    if(j.nudge)P.fb={t:'nudge',msg:j.nudge};
+    else if(j.ok){P.fb={t:'ok',first:!P.tries};if(!P.tries)P.row++;if(P.row>=3)P.ready=true;S.draft=''}
+    else{P.tries++;P.row=0;P.fb=P.tries>=(q.choices?2:3)?{t:'show'}:{t:'miss',msg:j.miss}}
+    save();again()});
+  if(ended)$('nx').onclick=()=>{P.q=null;P.fb=null;P.tries=0;S.draft='';save();again()};
+  else{$('hint').onclick=()=>{P.fb={t:'hint'};save();again()};$('show').onclick=()=>{P.row=0;P.fb={t:'show'};S.draft='';save();again()}}}
+};
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const track=()=>`<ol class="track" aria-label="${S.res.filter(Boolean).length} right on the first try so far">${Array.from({length:10},(_,i)=>`<li class="${S.res[i]===true?'r':S.res[i]===false?'n':''} ${i===S.at?'c':''}"></li>`).join('')}</ol>`;
+const NAV=[['predict','Predict','Guess how well you will do on each skill. Guessing first shows you whether your confidence matches what you know.'],
+['try','Try it','Answer ten questions, two for each skill. You can get a hint, try again or see the steps.'],
+['explain','Explain','Find the mistake in three made-up students’ work. Explaining an error helps you avoid making it yourself.'],
+['connect','Connect','Compare your score with your prediction, and see where this course uses each skill.'],
+['practice','Practice','Work on any skill you choose, for as long as you like. The numbers change every time.']];
+function show(focus){
+  $('nav').innerHTML=NAV.map(([h,t])=>`<a href="#${h}" ${h===view?'aria-current="step"':''}>${t}</a>`).join('');
+  V[view]();if(focus){const h=document.querySelector('main h2');h.focus({preventScroll:true});const y=$('nav').getBoundingClientRect().top;if(y<0)scrollBy(0,y-8)}}
+/* redraw after an answer, keeping the keyboard where it was useful */
+function again(){show();const e=$('nx')||$('ans')||$('tip');e?.focus({preventScroll:true})}
+function go(v){if(location.hash==='#'+v||view===v){view=v;show(true)}else location.hash=v}
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(V[v]){if(v!==view)S.draft='';view=v;show(true)}});
+let armed=false;
+$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Yes, clear my answers';setTimeout(()=>{armed=false;$('reset').textContent='Start over'},5000);return}
+  armed=false;$('reset').textContent='Start over';S=fresh();save();go('predict')};
+const start=d=>{let o=d&&d.v===1?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(o&&o.v===1)S={...fresh(),...o};const v=location.hash.slice(1);view=V[v]?v:'predict';show()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script></body></html>
